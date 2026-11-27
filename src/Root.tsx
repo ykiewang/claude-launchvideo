@@ -11,6 +11,8 @@ import { Act6End } from './acts/Act6End';
 import { LogoLab } from './LogoLab';
 import { AppLab } from './AppLab';
 import { ACT, FPS, H, TOTAL, W } from './timeline';
+import { Teaser, TEASER_TOTAL } from './mt/Teaser';
+import { ActIntro, INTRO_FRAMES } from './mt/ActIntro';
 
 const wrap = (C: React.FC) => () => (
   <FontGate>
@@ -49,6 +51,13 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="LogoLab" component={LogoLab} durationInFrames={1} fps={FPS} width={W} height={H} />
       <Composition id="AppBefore" component={AppLab} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{ state: 'before' as const }} />
       <Composition id="AppAfter" component={AppLab} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{ state: 'after' as const }} />
+    </Folder>
+
+    {/* Workfor promo, landscape for the App Store and vertical for 小红书. */}
+    <Folder name="Workfor">
+      <Composition id="MTTeaser" component={wrap(Teaser)} durationInFrames={TEASER_TOTAL} fps={FPS} width={W} height={H} />
+      <Composition id="MTTeaserVertical" component={wrap(Teaser)} durationInFrames={TEASER_TOTAL} fps={FPS} width={1080} height={1920} />
+      <Composition id="MTIntroPreview" component={wrap(ActIntro)} durationInFrames={INTRO_FRAMES} fps={FPS} width={1080} height={1920} />
     </Folder>
   </>
 );
