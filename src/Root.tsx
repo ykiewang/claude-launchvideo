@@ -11,6 +11,8 @@ import { Act6End } from './acts/Act6End';
 import { LogoLab } from './LogoLab';
 import { AppLab } from './AppLab';
 import { ACT, FPS, H, TOTAL, W } from './timeline';
+import { KeyBeacon } from './kb/KeyBeacon';
+import { FPS as KB_FPS, TOTAL as KB_TOTAL } from './kb/timeline';
 
 const wrap = (C: React.FC) => () => (
   <FontGate>
@@ -20,6 +22,9 @@ const wrap = (C: React.FC) => () => (
 
 export const RemotionRoot: React.FC = () => (
   <>
+    {/* KeyBeacon promo film. */}
+    <Composition id="KeyBeacon" component={KeyBeacon} durationInFrames={KB_TOTAL} fps={KB_FPS} width={W} height={H} />
+
     {/* The film. */}
     <Composition id="Launch" component={Launch} durationInFrames={TOTAL} fps={FPS} width={W} height={H} />
     {/* The film as sub-frames for the motion-blurred master (scripts/render.sh --blur averages them). */}
