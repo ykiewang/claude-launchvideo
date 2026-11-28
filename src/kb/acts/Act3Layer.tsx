@@ -70,11 +70,9 @@ export const Act3Layer: React.FC = () => {
         }}
       >
         <Panel
-          layer={currentLayer}
+          layerName={['Base', 'Nav', 'Sym', 'Fn', 'Mouse'][currentLayer]}
           mods={[false, false, false, false]}
-          leftBattery={87}
-          rightBattery={82}
-          connected
+          connectivity={{ hostConnected: true, leftBattery: 87, rightBattery: 82 }}
         />
       </div>
 

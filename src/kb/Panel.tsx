@@ -1,160 +1,351 @@
 import React from 'react';
-import { KC, KF } from './tokens';
+import { KF } from './tokens';
 
-export const PANEL_W = 320;
-export const PANEL_H = 200;
+export const PANEL_W = 240;
+export const PANEL_H_BASE = 44;
+export const PANEL_H = PANEL_H_BASE;
 
-const LAYERS = ['Base', 'Nav', 'Sym', 'Fn', 'Mouse'];
-const MODS = ['⌘', '⌥', '⌃', '⇧'];
+const MODS_FULL = ['⇧', '⌃', '⌥', '⌘'];
 
-interface PanelProps {
-  layer?: number;
-  mods?: boolean[];
+interface ConnectivityProps {
+  hostConnected?: boolean;
+  profileSlot?: number;
   leftBattery?: number;
   rightBattery?: number;
-  connected?: boolean;
+  endpoint?: string;
+}
+
+interface PanelProps {
+  layerName?: string;
+  mods?: boolean[];
+  connectivity?: ConnectivityProps;
+  compact?: boolean;
   opacity?: number;
   scale?: number;
 }
 
-const Battery: React.FC<{ pct: number; label: string }> = ({ pct, label }) => (
-  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+const dot9: React.CSSProperties = {
+  width: 9,
+  height: 9,
+  borderRadius: '50%',
+  flexShrink: 0,
+};
+
+const dot7: React.CSSProperties = {
+  width: 7,
+  height: 7,
+  borderRadius: '50%',
+  flexShrink: 0,
+};
+
+const FullPanel: React.FC<PanelProps> = ({
+  layerName = 'Base',
+  mods = [false, false, false, false],
+  connectivity,
+}) => {
+  const hasCard = !!connectivity;
+
+  return (
     <div
       style={{
-        width: 28,
-        height: 14,
-        borderRadius: 3,
-        border: `1.5px solid ${KC.border}`,
-        position: 'relative',
+        width: PANEL_W,
+        background: 'rgba(0,0,0,0.55)',
+        borderRadius: 12,
         overflow: 'hidden',
+        fontFamily: KF.mono,
       }}
     >
+      {/* topRow: layer label + mods */}
       <div
         style={{
-          position: 'absolute',
-          left: 0,
-          top: 0,
-          bottom: 0,
-          width: `${pct}%`,
-          background: pct > 20 ? KC.green : KC.orange,
-          borderRadius: 1.5,
-          transition: 'width 0.3s',
+          height: PANEL_H_BASE,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          paddingLeft: 14,
+          paddingRight: 14,
         }}
-      />
-    </div>
-    <span
-      style={{
-        fontFamily: KF.mono,
-        fontSize: 11,
-        color: KC.mute2,
-        lineHeight: 1,
-      }}
-    >
-      {label}
-    </span>
-  </div>
-);
-
-export const Panel: React.FC<PanelProps> = ({
-  layer = 0,
-  mods = [false, false, false, false],
-  leftBattery = 100,
-  rightBattery = 100,
-  connected = true,
-  opacity = 1,
-  scale = 1,
-}) => (
-  <div
-    style={{
-      width: PANEL_W,
-      height: PANEL_H,
-      background: KC.surface,
-      borderRadius: 16,
-      border: `1px solid ${KC.border}`,
-      boxShadow: '0 8px 40px rgba(0,0,0,0.6), 0 2px 8px rgba(0,0,0,0.4)',
-      display: 'flex',
-      flexDirection: 'column',
-      padding: '18px 20px',
-      gap: 14,
-      opacity,
-      transform: `scale(${scale})`,
-      transformOrigin: '50% 50%',
-      fontFamily: KF.sans,
-      boxSizing: 'border-box',
-    }}
-  >
-    {/* Header */}
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <div
+      >
+        <span
           style={{
-            width: 8,
-            height: 8,
-            borderRadius: '50%',
-            background: connected ? KC.green : KC.mute,
-            boxShadow: connected ? `0 0 8px ${KC.greenGlow}` : 'none',
-          }}
-        />
-        <span style={{ fontSize: 13, fontWeight: 500, color: KC.mute2, letterSpacing: '-0.01em' }}>
-          KeyBeacon
-        </span>
-      </div>
-      <div style={{ display: 'flex', gap: 12 }}>
-        <Battery pct={leftBattery} label="L" />
-        <Battery pct={rightBattery} label="R" />
-      </div>
-    </div>
-
-    {/* Layer */}
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <div style={{ display: 'flex', gap: 6 }}>
-        {LAYERS.map((name, i) => (
-          <div
-            key={name}
-            style={{
-              flex: 1,
-              height: 32,
-              borderRadius: 8,
-              background: i === layer ? KC.blue : KC.bg2,
-              border: `1px solid ${i === layer ? KC.blue : KC.border}`,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: 11,
-              fontWeight: i === layer ? 600 : 400,
-              color: i === layer ? '#fff' : KC.mute,
-              letterSpacing: '-0.01em',
-              boxShadow: i === layer ? `0 0 12px ${KC.blueGlow}` : 'none',
-            }}
-          >
-            {name}
-          </div>
-        ))}
-      </div>
-    </div>
-
-    {/* Mods */}
-    <div style={{ display: 'flex', gap: 6 }}>
-      {MODS.map((sym, i) => (
-        <div
-          key={sym}
-          style={{
-            flex: 1,
-            height: 36,
-            borderRadius: 8,
-            background: mods[i] ? KC.blueGlow : KC.bg2,
-            border: `1px solid ${mods[i] ? KC.blue : KC.border}`,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: 18,
-            color: mods[i] ? KC.blue : KC.mute,
-            boxShadow: mods[i] ? `0 0 10px ${KC.blueGlow}` : 'none',
+            fontFamily: KF.mono,
+            fontSize: 15,
+            fontWeight: 600,
+            color: '#fff',
+            letterSpacing: '-0.01em',
           }}
         >
-          {sym}
+          {layerName}
+        </span>
+        <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+          {MODS_FULL.map((sym, i) => (
+            <span
+              key={sym}
+              style={{
+                fontFamily: KF.mono,
+                fontSize: 15,
+                fontWeight: 400,
+                color: mods[i] ? '#fff' : '#808080',
+                lineHeight: 1,
+              }}
+            >
+              {sym}
+            </span>
+          ))}
         </div>
-      ))}
+      </div>
+
+      {/* connectivityCard */}
+      {hasCard && connectivity && (
+        <div
+          style={{
+            margin: '0 10px 10px',
+            background: 'rgba(255,255,255,0.07)',
+            borderRadius: 8,
+            padding: '6px 10px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 4,
+          }}
+        >
+          <span
+            style={{
+              fontSize: 11,
+              fontWeight: 500,
+              color: 'rgba(255,255,255,0.72)',
+              fontFamily: KF.sans,
+              letterSpacing: '0.01em',
+            }}
+          >
+            Connectivity & Power
+          </span>
+
+          {/* host row */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div
+              style={{
+                ...dot9,
+                background: connectivity.hostConnected ? '#34c759' : '#808080',
+              }}
+            />
+            <span
+              style={{
+                fontSize: 12,
+                fontWeight: 500,
+                color: '#fff',
+                fontFamily: KF.sans,
+              }}
+            >
+              {connectivity.hostConnected ? 'This Mac' : 'Disconnected'}
+            </span>
+          </div>
+
+          {/* profile row */}
+          {connectivity.profileSlot !== undefined && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span
+                style={{
+                  fontSize: 11,
+                  fontWeight: 400,
+                  color: 'rgba(255,255,255,0.72)',
+                  fontFamily: KF.sans,
+                }}
+              >
+                Profile
+              </span>
+              <div
+                style={{
+                  background: 'rgba(255,255,255,0.15)',
+                  borderRadius: 4,
+                  padding: '1px 6px',
+                  fontSize: 11,
+                  fontFamily: KF.mono,
+                  color: '#fff',
+                  fontWeight: 500,
+                }}
+              >
+                P{connectivity.profileSlot}
+              </div>
+            </div>
+          )}
+
+          {/* split battery row */}
+          {(connectivity.leftBattery !== undefined || connectivity.rightBattery !== undefined) && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              {connectivity.leftBattery !== undefined && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                  <div
+                    style={{
+                      ...dot9,
+                      background: connectivity.leftBattery > 20 ? '#34c759' : '#ff9500',
+                    }}
+                  />
+                  <span
+                    style={{
+                      fontFamily: KF.mono,
+                      fontSize: 11,
+                      fontWeight: 500,
+                      color: '#fff',
+                    }}
+                  >
+                    L{connectivity.leftBattery}
+                  </span>
+                </div>
+              )}
+              {connectivity.rightBattery !== undefined && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                  <div
+                    style={{
+                      ...dot9,
+                      background: connectivity.rightBattery > 20 ? '#34c759' : '#ff9500',
+                    }}
+                  />
+                  <span
+                    style={{
+                      fontFamily: KF.mono,
+                      fontSize: 11,
+                      fontWeight: 500,
+                      color: '#fff',
+                    }}
+                  >
+                    R{connectivity.rightBattery}
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* endpoint row */}
+          {connectivity.endpoint && (
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <span
+                style={{
+                  fontSize: 12,
+                  fontWeight: 500,
+                  color: '#fff',
+                  fontFamily: KF.mono,
+                }}
+              >
+                {connectivity.endpoint}
+              </span>
+            </div>
+          )}
+        </div>
+      )}
     </div>
-  </div>
-);
+  );
+};
+
+const CompactPanel: React.FC<PanelProps> = ({
+  layerName = 'Base',
+  mods = [false, false, false, false],
+  connectivity,
+}) => {
+  const sep: React.CSSProperties = {
+    fontFamily: KF.mono,
+    fontSize: 12,
+    color: 'rgba(255,255,255,0.35)',
+    lineHeight: 1,
+    flexShrink: 0,
+  };
+
+  return (
+    <div
+      style={{
+        background: 'rgba(0,0,0,0.55)',
+        borderRadius: 12,
+        height: PANEL_H_BASE,
+        display: 'flex',
+        alignItems: 'center',
+        paddingLeft: 14,
+        paddingRight: 14,
+        gap: 8,
+        whiteSpace: 'nowrap',
+      }}
+    >
+      {/* layer */}
+      <span style={{ fontFamily: KF.mono, fontSize: 13, fontWeight: 600, color: '#fff', letterSpacing: '-0.01em' }}>
+        {layerName}
+      </span>
+
+      {/* mods */}
+      <div style={{ display: 'flex', gap: 3 }}>
+        {MODS_FULL.map((sym, i) => (
+          <span
+            key={sym}
+            style={{
+              fontFamily: KF.mono,
+              fontSize: 12,
+              fontWeight: 400,
+              color: mods[i] ? '#fff' : '#808080',
+              lineHeight: 1,
+            }}
+          >
+            {sym}
+          </span>
+        ))}
+      </div>
+
+      {connectivity && (
+        <>
+          <span style={sep}>│</span>
+
+          {/* host symbol + profile */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+            <span style={{ fontSize: 11, color: connectivity.hostConnected ? '#34c759' : '#808080', lineHeight: 1 }}>●</span>
+            {connectivity.profileSlot !== undefined && (
+              <span style={{ fontFamily: KF.mono, fontSize: 11, fontWeight: 500, color: '#fff' }}>
+                P{connectivity.profileSlot}
+              </span>
+            )}
+          </div>
+
+          {(connectivity.leftBattery !== undefined || connectivity.rightBattery !== undefined) && (
+            <>
+              <span style={sep}>│</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                {connectivity.leftBattery !== undefined && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+                    <div style={{ ...dot7, background: connectivity.leftBattery > 20 ? '#34c759' : '#ff9500' }} />
+                    <span style={{ fontFamily: KF.mono, fontSize: 11, color: '#fff' }}>L{connectivity.leftBattery}</span>
+                  </div>
+                )}
+                {connectivity.rightBattery !== undefined && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+                    <div style={{ ...dot7, background: connectivity.rightBattery > 20 ? '#34c759' : '#ff9500' }} />
+                    <span style={{ fontFamily: KF.mono, fontSize: 11, color: '#fff' }}>R{connectivity.rightBattery}</span>
+                  </div>
+                )}
+              </div>
+            </>
+          )}
+
+          {connectivity.endpoint && (
+            <>
+              <span style={sep}>│</span>
+              <span style={{ fontFamily: KF.mono, fontSize: 11, fontWeight: 500, color: '#fff' }}>
+                {connectivity.endpoint}
+              </span>
+            </>
+          )}
+        </>
+      )}
+    </div>
+  );
+};
+
+export const Panel: React.FC<PanelProps> = (props) => {
+  const { compact = false, opacity = 1, scale = 1 } = props;
+  return (
+    <div
+      style={{
+        opacity,
+        transform: `scale(${scale})`,
+        transformOrigin: '50% 50%',
+        display: 'inline-block',
+      }}
+    >
+      {compact ? <CompactPanel {...props} /> : <FullPanel {...props} />}
+    </div>
+  );
+};

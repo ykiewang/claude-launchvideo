@@ -66,11 +66,13 @@ export const Act4Mods: React.FC = () => {
         }}
       >
         <Panel
-          layer={0}
+          layerName="Base"
           mods={[mod1Active, false, false, mod2Active]}
-          leftBattery={batteryIn > 0 ? Math.round(87 - 5 * batteryIn) : 87}
-          rightBattery={batteryIn > 0 ? Math.round(82 - 4 * batteryIn) : 82}
-          connected
+          connectivity={{
+            hostConnected: true,
+            leftBattery: batteryIn > 0 ? Math.round(87 - 5 * batteryIn) : 87,
+            rightBattery: batteryIn > 0 ? Math.round(82 - 4 * batteryIn) : 82,
+          }}
         />
       </div>
 

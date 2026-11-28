@@ -55,11 +55,9 @@ export const Act6End: React.FC = () => {
           }}
         >
           <Panel
-            layer={0}
+            layerName="Base"
             mods={[false, false, false, false]}
-            leftBattery={87}
-            rightBattery={82}
-            connected
+            connectivity={{ hostConnected: true, leftBattery: 87, rightBattery: 82 }}
           />
         </div>
       )}
