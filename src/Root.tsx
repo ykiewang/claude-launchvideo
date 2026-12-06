@@ -13,6 +13,8 @@ import { AppLab } from './AppLab';
 import { ACT, FPS, H, TOTAL, W } from './timeline';
 import { Teaser, TEASER_TOTAL } from './mt/Teaser';
 import { ActIntro, INTRO_FRAMES } from './mt/ActIntro';
+import { KeyBeacon, KB_TOTAL } from './kb/KeyBeacon';
+import { FPS as KB_FPS, H as KB_H, W as KB_W } from './kb/timeline';
 
 const wrap = (C: React.FC) => () => (
   <FontGate>
@@ -58,6 +60,11 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="MTTeaser" component={wrap(Teaser)} durationInFrames={TEASER_TOTAL} fps={FPS} width={W} height={H} />
       <Composition id="MTTeaserVertical" component={wrap(Teaser)} durationInFrames={TEASER_TOTAL} fps={FPS} width={1080} height={1920} />
       <Composition id="MTIntroPreview" component={wrap(ActIntro)} durationInFrames={INTRO_FRAMES} fps={FPS} width={1080} height={1920} />
+    </Folder>
+
+    {/* KeyBeacon launch film, 16:9. */}
+    <Folder name="KeyBeacon">
+      <Composition id="KBLaunch" component={KeyBeacon} durationInFrames={KB_TOTAL} fps={KB_FPS} width={KB_W} height={KB_H} />
     </Folder>
   </>
 );

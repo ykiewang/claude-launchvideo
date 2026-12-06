@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fails if the audio in a rendered mp4 is offset from public/audio/soundtrack.wav by more than 1 ms,
 or if the delivered (AAC-decoded) audio's true peak is above -1 dBTP."""
+import os
 import subprocess
 import sys
 
@@ -8,9 +9,10 @@ import numpy as np
 import soundfile as sf
 from scipy import signal
 
+FFMPEG = os.environ.get('FFMPEG', 'ffmpeg')
 video = sys.argv[1]
 ref, sr = sf.read(sys.argv[2] if len(sys.argv) > 2 else 'public/audio/soundtrack.wav', always_2d=True)
-raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', video, '-f', 'f32le', '-ac', '2', '-ar', str(sr), '-'], capture_output=True, check=True).stdout
+raw = subprocess.run([FFMPEG, '-loglevel', 'error', '-i', video, '-f', 'f32le', '-ac', '2', '-ar', str(sr), '-'], capture_output=True, check=True).stdout
 dec = np.frombuffer(raw, dtype=np.float32).reshape(-1, 2)
 worst = 0
 for t in (4.0, 14.0, 28.0):

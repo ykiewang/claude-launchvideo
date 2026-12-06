@@ -7,9 +7,12 @@
   "scripts": {
     "studio": "remotion studio",
     "cues": "tsx scripts/export-cues.ts",
+    "cues:kb": "tsx scripts/export-kb-cues.ts",
     "audio": "python3 scripts/soundtrack.py",
+    "audio:kb": "python3 scripts/kb-soundtrack.py",
     "render": "scripts/render.sh out/launch.mp4 --blur",
     "render:preview": "scripts/render.sh out/preview.mp4",
+    "render:kb": "scripts/render-kb.sh out/keybeacon.mp4",
     "check-sync": "python3 scripts/check-sync.py"
   },
   "dependencies": {
