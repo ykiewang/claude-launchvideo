@@ -14,6 +14,8 @@ import { ACT, FPS, H, TOTAL, W } from './timeline';
 import { Teaser, TEASER_TOTAL } from './mt/Teaser';
 import { ActIntro, INTRO_FRAMES } from './mt/ActIntro';
 import { KeyBeacon, KB_TOTAL } from './kb/KeyBeacon';
+import { HudShot } from './kb/HudShot';
+import { CompactShot, HERE, ELSEWHERE, DOWN, MenuShot, PanelShot } from './kb/SiteStills';
 import { FPS as KB_FPS, H as KB_H, W as KB_W } from './kb/timeline';
 
 const wrap = (C: React.FC) => () => (
@@ -65,6 +67,18 @@ export const RemotionRoot: React.FC = () => (
     {/* KeyBeacon launch film, 16:9. */}
     <Folder name="KeyBeacon">
       <Composition id="KBLaunch" component={KeyBeacon} durationInFrames={KB_TOTAL} fps={KB_FPS} width={KB_W} height={KB_H} />
+
+      {/* Site artwork: every picture on the project page, rendered not screenshotted. */}
+      <Folder name="Stills">
+        <Composition id="KbHudShot" component={HudShot} durationInFrames={1} fps={1} width={1720} height={810} />
+        <Composition id="KbPanelHere" component={PanelShot} durationInFrames={1} fps={1} width={1200} height={832} defaultProps={{ state: HERE }} />
+        <Composition id="KbPanelElsewhere" component={PanelShot} durationInFrames={1} fps={1} width={1200} height={832} defaultProps={{ state: ELSEWHERE }} />
+        <Composition id="KbPanelDown" component={PanelShot} durationInFrames={1} fps={1} width={1200} height={832} defaultProps={{ state: DOWN }} />
+        <Composition id="KbCompactHere" component={CompactShot} durationInFrames={1} fps={1} width={1208} height={168} defaultProps={{ state: HERE }} />
+        <Composition id="KbCompactElsewhere" component={CompactShot} durationInFrames={1} fps={1} width={1208} height={168} defaultProps={{ state: ELSEWHERE }} />
+        <Composition id="KbCompactDown" component={CompactShot} durationInFrames={1} fps={1} width={1208} height={168} defaultProps={{ state: DOWN }} />
+        <Composition id="KbMenu" component={MenuShot} durationInFrames={1} fps={1} width={884} height={968} />
+      </Folder>
       <Composition
         id="KBLaunchZH"
         component={KeyBeacon}
