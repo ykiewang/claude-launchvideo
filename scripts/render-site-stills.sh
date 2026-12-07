@@ -24,7 +24,7 @@ still KbCompactElsewhere "$SITE/compact-elsewhere.png"
 still KbCompactDown     "$SITE/compact-down.png"
 
 # Menu-bar menu (884×968)
-still KbMenu "$SITE/menu.png"
+still KbMenu "$SITE/menu-bar.png"
 
 # Keymap HUD (1720×810)
 still KbHudShot "$SITE/keymap-hud.png"
