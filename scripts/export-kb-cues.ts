@@ -38,7 +38,7 @@ const cues = {
   sfx: {
     // act 1 — the silent keyboard
     dim: T.dim, // riser lands on the ignite
-    caps: [T.cap1, T.cap2, T.cap2b, T.cap3, T.cap4, T.cap5, T.cap6, T.cap7, T.cap7b, T.cap8, T.cap9],
+    caps: [T.cap1, T.cap2, T.cap3, T.cap4, T.cap5, T.cap6, T.cap7, T.cap7b, T.cap8, T.cap9],
     navHold: [T.holdNav1, T.holdNav2, T.hudLiveNav],
     navRelease: [T.releaseNav1, T.releaseNav2, T.hudLiveBase],
     shiftHold: T.shiftHold,

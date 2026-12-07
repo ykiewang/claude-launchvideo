@@ -26,15 +26,14 @@ export const TOTAL = b(36); // 70.0s
 
 // Every sync point the picture and the score share (absolute frames).
 export const T = {
-  // 1 — the silent keyboard
+  // 1 — the silent keyboard: the two pain points, stated up front
   boardDraw: b(1),
-  cap1: b(2), // "38 keys. No screen." — 4s on a bare board, then typing starts under it
+  cap1: b(2), // pain 1 — no layer / no link / no battery — 6s on the bare board
   typeStart: b(4),
-  cap2: b(4, 2), // "Hold NAVI — every key becomes something else." — 5s
+  cap2: b(5), // pain 2 — "New board, new keymap — where is that key?" — 7s, under the NAVI hold
   holdNav1: b(5),
   releaseNav1: b(6, 3),
-  cap2b: b(7), // "…and nothing tells you where you are." — 3s
-  cap3: b(8, 2), // "Until now." — 1s, then the riser carries straight into the ignite
+  cap3: b(8, 2), // "Until now." — 1.5s, then the riser carries straight into the ignite
   dim: b(9), // 16.0s
 
   // 2 — the beacon

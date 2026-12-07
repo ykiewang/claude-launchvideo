@@ -389,15 +389,14 @@ export const KeyBeacon: React.FC = () => {
       {/* Captions. */}
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 440, pointerEvents: 'none', background: 'linear-gradient(to top, rgba(4,5,8,0.94) 0%, rgba(4,5,8,0.72) 30%, rgba(4,5,8,0.32) 62%, rgba(4,5,8,0) 100%)', opacity: 1 - lockFade }} />
       <div style={{ position: 'absolute', left: 0, top: 210, width: 1120, height: 520, pointerEvents: 'none', background: 'linear-gradient(to right, rgba(4,5,8,0.88) 0%, rgba(4,5,8,0.6) 54%, rgba(4,5,8,0) 100%)', opacity: prog(f, T.no1 - 8, T.no1 + 10, E.smooth) * (1 - prog(f, T.cap9 - 6, T.cap9 + 14, E.smooth)) }} />
-      <Cap f={f} at={T.cap1} until={T.cap2} text="38 keys. No screen." sub="Your layer, your mods, your battery — all invisible." />
-      <Cap f={f} at={T.cap2} until={T.cap2b} text="Hold NAVI — every key becomes something else." sub="ZMK calls it a layer. Your keyboard won't tell you." />
-      <Cap f={f} at={T.cap2b} until={T.cap3} text="…and nothing tells you where you are." />
+      <Cap f={f} at={T.cap1} until={T.cap2} text="Your ZMK keyboard has no screen?" sub="Which layer? Which computer? How's the battery?" />
+      <Cap f={f} at={T.cap2} until={T.cap3} text="New board, new keymap — where is that key?" sub="So you tab out just to read your own layout." />
       <Cap f={f} at={T.cap3} until={T.dim} text="Until now." size={58} />
       <Cap f={f} at={T.cap4} until={T.expand} text="It reads your keyboard over Bluetooth LE." sub="One Kconfig symbol. An open protocol. ZMK first." />
-      <Cap f={f} at={T.cap5} until={T.releaseNav2 + 10} text="Live layer. Live modifiers." sub="Not a guess — the firmware itself is talking." />
+      <Cap f={f} at={T.cap5} until={T.releaseNav2 + 10} text="Layer, mods, battery — live." sub="Not a guess — the firmware itself is talking." />
       <Cap f={f} at={T.hostFlip} until={T.battRestore + 60} text="Typing here — or on the other computer?" sub="● here   ◐ elsewhere   ○ unknown   ✕ link down" />
-      <Cap f={f} at={T.cap7} until={T.cap7b} text="Every key. Every layer. One glance." sub="⌘⇧K lifts the keymap HUD, as a cheat sheet you can keep." />
-      <Cap f={f} at={T.cap7b} until={T.cornerPin - 6} text="It follows the live layer. Click a chip to pin it." />
+      <Cap f={f} at={T.cap7} until={T.cap7b} text="Can't remember your keymap?" sub="New board or forgotten layer — ⌘⇧K shows it all." />
+      <Cap f={f} at={T.cap7b} until={T.cornerPin - 6} text="Every key. Every layer. One glance." />
       <Cap f={f} at={T.cap8} until={T.no1 - 8} text="Pin it, lock it — it gets out of your way." />
       <Cap f={f} at={T.cap9} until={T.out - 2} text="Your computer screen is the biggest screen you own." sub="Add zmk-keybeacon — a few lines in your ZMK config." size={54} />
 
