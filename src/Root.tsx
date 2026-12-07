@@ -65,6 +65,15 @@ export const RemotionRoot: React.FC = () => (
     {/* KeyBeacon launch film, 16:9. */}
     <Folder name="KeyBeacon">
       <Composition id="KBLaunch" component={KeyBeacon} durationInFrames={KB_TOTAL} fps={KB_FPS} width={KB_W} height={KB_H} />
+      <Composition
+        id="KBLaunchZH"
+        component={KeyBeacon}
+        durationInFrames={KB_TOTAL}
+        fps={KB_FPS}
+        width={KB_W}
+        height={KB_H}
+        defaultProps={{ lang: 'zh' as const }}
+      />
     </Folder>
   </>
 );

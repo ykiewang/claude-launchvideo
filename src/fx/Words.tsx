@@ -4,7 +4,31 @@ import { E, prog } from '../lib/anim';
 /**
  * Word-by-word reveal: each word rises, sharpens from blur and fades in.
  * Deliberately no per-letter gimmicks — the rhythm lives in the stagger.
+ * CJK has no spaces, so each ideograph becomes its own token and the stagger
+ * still reads; Latin runs stay whole words.
  */
+const CJK = /[\u2E80-\u9FFF\u3000-\u303F\uFF00-\uFFEF]/;
+
+const tokenize = (text: string): string[] => {
+  const out: string[] = [];
+  let latin = '';
+  for (const ch of Array.from(text)) {
+    if (ch === ' ') {
+      latin += ch;
+      if (latin) out.push(latin);
+      latin = '';
+    } else if (CJK.test(ch)) {
+      if (latin) out.push(latin);
+      latin = '';
+      out.push(ch);
+    } else {
+      latin += ch;
+    }
+  }
+  if (latin) out.push(latin);
+  return out.length ? out : [''];
+};
+
 export const Words: React.FC<{
   text: string;
   frame: number; // local frame
@@ -18,7 +42,7 @@ export const Words: React.FC<{
   style?: React.CSSProperties;
   wordStyle?: (i: number) => React.CSSProperties;
 }> = ({ text, frame, start, stagger = 8, dur = 26, rise = 0.32, blur = 14, out, outDur = 16, style, wordStyle }) => {
-  const words = text.split(' ');
+  const words = tokenize(text);
   return (
     <span style={{ display: 'inline-flex', flexWrap: 'nowrap', whiteSpace: 'pre', ...style }}>
       {words.map((w, i) => {
@@ -37,7 +61,6 @@ export const Words: React.FC<{
             }}
           >
             {w}
-            {i < words.length - 1 ? ' ' : ''}
           </span>
         );
       })}

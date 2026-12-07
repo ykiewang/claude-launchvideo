@@ -10,6 +10,7 @@ import { Hud } from './ui/Hud';
 import { Desk } from './ui/Desk';
 import { Mark, MenuGlyph } from './ui/Mark';
 import { LAYER_NAMES, LAYERS, contentSize, TOTEM_38 } from './data';
+import { Copy, EN, ZH } from './copy';
 
 const PANEL_AT = { x: 1384, y: 76 };
 // The full card is wider than the compact strip: the battery row needs ~244 pt at 1×
@@ -159,7 +160,8 @@ const Dot: React.FC<{ x: number; y: number; r: number; o?: number; halo?: number
   </>
 );
 
-export const KeyBeacon: React.FC = () => {
+export const KeyBeacon: React.FC<{ lang?: 'en' | 'zh' }> = ({ lang = 'en' }) => {
+  const L: Copy = lang === 'zh' ? ZH : EN;
   const f = useCurrentFrame();
   const fd = Math.round(f);
   const { width: W, height: H } = useVideoConfig();
@@ -348,7 +350,7 @@ export const KeyBeacon: React.FC = () => {
             <Words text="KeyBeacon" frame={f} start={T.wordIn} stagger={2} dur={22} rise={0.28} blur={12} />
           </div>
           <div style={{ marginTop: 18, fontFamily: KB_FONT.mono, fontSize: 22, letterSpacing: 4, color: 'rgba(255,255,255,0.4)', opacity: prog(f, T.wordIn + 14, T.wordIn + 30, E.out) }}>
-            KEYBOARD STATE, ON SCREEN
+            {L.wordmarkSub}
           </div>
         </div>
       )}
@@ -389,24 +391,24 @@ export const KeyBeacon: React.FC = () => {
       {/* Captions. */}
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 440, pointerEvents: 'none', background: 'linear-gradient(to top, rgba(4,5,8,0.94) 0%, rgba(4,5,8,0.72) 30%, rgba(4,5,8,0.32) 62%, rgba(4,5,8,0) 100%)', opacity: 1 - lockFade }} />
       <div style={{ position: 'absolute', left: 0, top: 210, width: 1120, height: 520, pointerEvents: 'none', background: 'linear-gradient(to right, rgba(4,5,8,0.88) 0%, rgba(4,5,8,0.6) 54%, rgba(4,5,8,0) 100%)', opacity: prog(f, T.no1 - 8, T.no1 + 10, E.smooth) * (1 - prog(f, T.cap9 - 6, T.cap9 + 14, E.smooth)) }} />
-      <Cap f={f} at={T.cap1} until={T.cap2} text="Your ZMK keyboard has no screen?" sub="Which layer? Which computer? How's the battery?" />
-      <Cap f={f} at={T.cap2} until={T.cap3} text="New board, new keymap — where is that key?" sub="So you tab out just to read your own layout." />
-      <Cap f={f} at={T.cap3} until={T.dim} text="Until now." size={58} />
-      <Cap f={f} at={T.cap4} until={T.expand} text="It reads your keyboard over Bluetooth LE." sub="One Kconfig symbol. An open protocol. ZMK first." />
-      <Cap f={f} at={T.cap5} until={T.releaseNav2 + 10} text="Layer, mods, battery — live." sub="Not a guess — the firmware itself is talking." />
-      <Cap f={f} at={T.hostFlip} until={T.battRestore + 60} text="Typing here — or on the other computer?" sub="● here   ◐ elsewhere   ○ unknown   ✕ link down" />
-      <Cap f={f} at={T.cap7} until={T.cap7b} text="Can't remember your keymap?" sub="New board or forgotten layer — ⌘⇧K shows it all." />
-      <Cap f={f} at={T.cap7b} until={T.cornerPin - 6} text="Every key. Every layer. One glance." />
-      <Cap f={f} at={T.cap8} until={T.no1 - 8} text="Pin it, lock it — it gets out of your way." />
-      <Cap f={f} at={T.cap9} until={T.out - 2} text="Your computer screen is the biggest screen you own." sub="Add zmk-keybeacon — a few lines in your ZMK config." size={54} />
+      <Cap f={f} at={T.cap1} until={T.cap2} text={L.cap1.text} sub={L.cap1.sub} />
+      <Cap f={f} at={T.cap2} until={T.cap3} text={L.cap2.text} sub={L.cap2.sub} />
+      <Cap f={f} at={T.cap3} until={T.dim} text={L.cap3} size={58} />
+      <Cap f={f} at={T.cap4} until={T.expand} text={L.cap4.text} sub={L.cap4.sub} />
+      <Cap f={f} at={T.cap5} until={T.releaseNav2 + 10} text={L.cap5.text} sub={L.cap5.sub} />
+      <Cap f={f} at={T.hostFlip} until={T.battRestore + 60} text={L.cap6.text} sub={L.cap6.sub} />
+      <Cap f={f} at={T.cap7} until={T.cap7b} text={L.cap7.text} sub={L.cap7.sub} />
+      <Cap f={f} at={T.cap7b} until={T.cornerPin - 6} text={L.cap7b} />
+      <Cap f={f} at={T.cap8} until={T.no1 - 8} text={L.cap8} />
+      <Cap f={f} at={T.cap9} until={T.out - 2} text={L.cap9.text} sub={L.cap9.sub} size={54} />
 
       {fd >= T.no1 - 4 && fd < T.cap9 + 22 && (
         <>
-          <NoLine f={f} at={T.no1} until={T.cap9} idx={0} text="No extra hardware." />
-          <NoLine f={f} at={T.no2} until={T.cap9} idx={1} text="No soldering." />
-          <NoLine f={f} at={T.no3} until={T.cap9} idx={2} text="No screen to bolt on." />
+          <NoLine f={f} at={T.no1} until={T.cap9} idx={0} text={L.nos[0]} />
+          <NoLine f={f} at={T.no2} until={T.cap9} idx={1} text={L.nos[1]} />
+          <NoLine f={f} at={T.no3} until={T.cap9} idx={2} text={L.nos[2]} />
           <div style={{ position: 'absolute', left: 150, top: 300, opacity: prog(f, T.no1, T.no1 + 16) * (1 - prog(f, T.cap9 - 6, T.cap9 + 10)), fontFamily: KB_FONT.mono, fontSize: 18, letterSpacing: 5, color: K.green }}>
-            WHAT YOU DON&rsquo;T NEED
+            {L.noHeader}
           </div>
         </>
       )}
@@ -428,10 +430,10 @@ export const KeyBeacon: React.FC = () => {
             <Words text="KeyBeacon" frame={f} start={T.lockWord} stagger={2} dur={24} rise={0.26} blur={14} />
           </div>
           <div style={{ position: 'absolute', left: 0, right: 0, top: 678, textAlign: 'center', fontFamily: KB_FONT.sans, fontSize: 33, fontWeight: 400, color: 'rgba(255,255,255,0.62)' }}>
-            <Words text="See what your keyboard can't show you." frame={f} start={T.tagline} stagger={4} dur={22} rise={0.4} blur={10} />
+            <Words text={L.tagline} frame={f} start={T.tagline} stagger={4} dur={22} rise={0.4} blur={10} />
           </div>
           <div style={{ position: 'absolute', left: 0, right: 0, top: 746, textAlign: 'center', fontFamily: KB_FONT.mono, fontSize: 21, letterSpacing: 3, color: 'rgba(255,255,255,0.4)', opacity: prog(f, T.platforms, T.platforms + 24, E.out) }}>
-            ZMK&nbsp;&nbsp;·&nbsp;&nbsp;macOS&nbsp;&nbsp;·&nbsp;&nbsp;Windows&nbsp;&nbsp;·&nbsp;&nbsp;over Bluetooth LE
+            {L.platforms}
           </div>
           <div style={{ position: 'absolute', left: 0, right: 0, bottom: 92, textAlign: 'center', fontFamily: KB_FONT.mono, fontSize: 24, color: K.green, opacity: prog(f, T.url, T.url + 24, E.out), letterSpacing: 0.5 }}>
             ykiewang.github.io/keybeacon

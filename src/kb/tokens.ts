@@ -25,8 +25,9 @@ export const K = {
 };
 
 export const KB_FONT = {
-  sans: '"Geist Variable", -apple-system, system-ui, sans-serif',
-  mono: '"Geist Mono Variable", "SF Mono", ui-monospace, monospace',
+  // CJK falls through to the system faces so the Chinese cut keeps the same weight and feel.
+  sans: '"Geist Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, system-ui, sans-serif',
+  mono: '"Geist Mono Variable", "SF Mono", "PingFang SC", "Hiragino Sans GB", ui-monospace, monospace',
 };
 
 export type HostKind = 'here' | 'elsewhere' | 'usb' | 'unknown' | 'down';
